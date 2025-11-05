@@ -1,0 +1,48 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(qt_testproject VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+
+
+qt_add_executable(appqt_testproject
+    main.cpp
+)
+
+qt_add_qml_module(appqt_testproject
+    URI qt_testproject
+    VERSION 1.0
+    SOURCES
+        assets.h
+        assets.cpp
+        webimageprovider.h
+        webimageprovider.cpp
+    QML_FILES
+        Main.qml
+        stuff/
+)
+
+# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
+# If you are developing for iOS or macOS you should consider setting an
+# explicit, fixed bundle identifier manually though.
+set_target_properties(appqt_testproject PROPERTIES
+#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appqt_testproject
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+target_link_libraries(appqt_testproject
+    PRIVATE Qt6::Quick
+)
+
+include(GNUInstallDirs)
+install(TARGETS appqt_testproject
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
