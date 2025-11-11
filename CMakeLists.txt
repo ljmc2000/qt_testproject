@@ -5,7 +5,7 @@ project(qt_testproject VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
 
 
 qt_add_executable(appqt_testproject
@@ -16,10 +16,9 @@ qt_add_qml_module(appqt_testproject
     URI qt_testproject
     VERSION 1.0
     SOURCES
-        assets.h
-        assets.cpp
-        webimageprovider.h
-        webimageprovider.cpp
+        assets.h assets.cpp
+        qmlutils.h qmlutils.cpp
+        webimageprovider.h webimageprovider.cpp
     QML_FILES
         Main.qml
         stuff/
@@ -37,8 +36,11 @@ set_target_properties(appqt_testproject PROPERTIES
 )
 
 target_link_libraries(appqt_testproject
-    PRIVATE Qt6::Quick
+    PRIVATE
+    Qt6::Quick
+    Qt6::Sql
 )
+target_link_libraries(appqt_testproject PRIVATE Qt6::Core)
 
 include(GNUInstallDirs)
 install(TARGETS appqt_testproject

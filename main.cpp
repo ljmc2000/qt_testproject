@@ -1,6 +1,8 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 
+#include "qmlutils.h"
 #include "webimageprovider.h"
 
 int main(int argc, char *argv[])
@@ -8,8 +10,16 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
+
+    //setup image provider
     WebImageProvider imageProvider;
     engine.addImageProvider("imageProvider", &imageProvider);
+
+    //setup database
+    QmlUtils qmlUtils;
+    engine.rootContext()->setContextProperty("QmlUtils", &qmlUtils);
+
+
     const QUrl url(QStringLiteral("qrc:/qt_testproject/Main.qml"));
     QObject::connect(
         &engine,
