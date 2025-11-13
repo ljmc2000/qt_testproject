@@ -5,3 +5,5 @@ A simple imageprovider has been included. This will pull images down from a http
 
 # Database
 It is possible to execute SQL queries against a local sql database from within a QML context. The QmlUtils object provides a method QmlUtils.executeSQLQuery(query, parameters) that will execute the input as a named, parameterized query and return a 2D array of QVariants (read "any" type) representing the results of the query.
+
+The first time the application runs, the function QmlUtils::initializeDB() will be executed. You can modify this function in order to setup any tables you might need.
