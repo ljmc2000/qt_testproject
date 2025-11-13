@@ -1,8 +1,10 @@
 #include "qmlutils.h"
 
+#include <QSettings>
+
 QmlUtils::QmlUtils() {
     this->db = QSqlDatabase::addDatabase("QSQLITE");
-    db.setDatabaseName("test_database");
+    db.setDatabaseName("test_database.sqlite");
     if(!db.isValid()) {
         qWarning() << "Database is not valid";
     }
@@ -13,6 +15,21 @@ QmlUtils::QmlUtils() {
 
 QmlUtils::~QmlUtils() {
     db.close();
+}
+
+void QmlUtils::initializeDB(){
+    QSettings settings("nowhere", "testapp");
+    if(!settings.value("database_initialized", false).toBool()) {
+        QList<QString> queries {{
+            //put commands for initializing database here, comma serparated
+        }};
+
+        for(QString query: queries) {
+            executeSQLQuery(query);
+        }
+
+        settings.setValue("database_initialized", true);
+    }
 }
 
 QList<QList<QVariant>> QmlUtils::executeSQLQuery(QString queryString, QVariantMap params) {

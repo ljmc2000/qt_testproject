@@ -18,6 +18,7 @@ int main(int argc, char *argv[])
     //setup database
     QmlUtils qmlUtils;
     engine.rootContext()->setContextProperty("QmlUtils", &qmlUtils);
+    qmlUtils.initializeDB();
 
 
     const QUrl url(QStringLiteral("qrc:/qt_testproject/Main.qml"));

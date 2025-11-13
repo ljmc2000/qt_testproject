@@ -16,6 +16,8 @@ public:
     QmlUtils();
     ~QmlUtils();
 
+    void initializeDB();
+
 public slots:
     QList<QList<QVariant>> executeSQLQuery(QString query, QVariantMap params=QVariantMap());
 private:
